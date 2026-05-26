@@ -21,7 +21,7 @@ export function FightScene(k: kctx, map: GameObj<PosComp>) {
         entities.player = map.add(makePlayerWithSword(k, k.vec2(100, 100)))
         entities.enemy = map.add(makeEnemy(k, k.vec2(50, 100)))
         
-        setPlayerState(k, entities.player, entities.enemy)
+        setPlayerState(k, entities.player)
         setPlayerBindings(k, entities.player)
 
         setEnemyControls(k, entities.enemy, entities.player)

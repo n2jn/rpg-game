@@ -64,13 +64,13 @@ export const makeEnemy = (k: kctx, pos: Vec2) => {
     "enemy",
     {
       speed: 50,
-      attackPower: 1,
+      attackPower: 20,
       direction: "down",
       isAttacking: false,
       isDying: false,
       chaseDistance: 80,
       attackDistance: 25,
-      spin(player: GameObj<PlayerGameObj>) {
+      spin() {
         if (this.isAttacking) return;
         this.isAttacking = true
 
@@ -85,6 +85,9 @@ export const makeEnemy = (k: kctx, pos: Vec2) => {
               k.vec2(0, -16),
               k.vec2(30, -8)
             ]), isSensor: true }),
+            {
+              attackPower: this.attackPower
+            },
             "enemyHitbox",
           ]);
           k.wait(0.75, () => hitbox.destroy())
@@ -105,7 +108,7 @@ export const makeEnemy = (k: kctx, pos: Vec2) => {
           })
         })
       },
-      slam(player: GameObj<PlayerGameObj>) {
+      slam() {
         if (this.isAttacking) return;
         this.isAttacking = true
         playAnimIfNotPlaying(this, 'attack-start', () => {

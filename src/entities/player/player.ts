@@ -28,6 +28,7 @@ import {
         attackPower: number;
         direction: string;
         looking: string;
+        weapons: string[]
         isAttacking: boolean;
         isRolling: boolean;
         isDying: boolean
@@ -39,7 +40,7 @@ import {
   
   export const makePlayer = (k: kctx, pos: Vec2) => {
     return [
-      k.sprite("hero", {anim: 'down-idle'}),
+      k.sprite("hero", { anim: 'down-idle' }),
       k.pos(pos),
       k.z(pos.y),
       k.anchor(k.vec2(-0.39, 0.05)),
@@ -56,15 +57,16 @@ import {
       k.opacity(),
       {
         speed: 50,
-        attackPower: 10,
+        attackPower: 50,
         direction: "down",
         looking: "down",
+        weapons: [],
         isAttacking: false,
         isRolling: false,
         isDying: false,
         isRunning: false
       },
-      k.health(3),
+      k.health(100),
       "player",
     ];
   };
@@ -73,7 +75,7 @@ import {
     
   export const makePlayerWithSword = (k: kctx, pos: Vec2) => {
     return [
-      k.sprite("hero-with-sword", {anim: 'down-idle'}),
+      k.sprite("hero-with-sword", { anim: 'down-idle' }),
       k.pos(pos),
       k.z(pos.y),
       k.anchor(k.vec2(-0.39, 0.05)),
@@ -90,15 +92,16 @@ import {
       k.opacity(),
       {
         speed: 50,
-        attackPower: 1,
+        attackPower: 50,
         direction: "down",
         looking: "down",
+        weapons: ["sword"],
         isAttacking: false,
         isRolling: false,
         isDying: false,
         isRunning: false
       },
-      k.health(3),
+      k.health(100),
       "player",
     ];
   };

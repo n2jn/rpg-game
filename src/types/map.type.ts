@@ -20,41 +20,57 @@ export type MapData = {
     width: number;
   };
   
+  export type MapObject = {
+    id: number;
+    name: string;
+    type: string;
+    x: number;
+    y: number;
+    width?: number;
+    height?: number;
+    point?: boolean;
+    polygon?: Vec2[];
+    rotation?: number;
+    visible: boolean;
+  };
+
   export type Layer = {
-    data: number[];
+    data?: number[];
     height: number;
     id: number;
     name: string;
     opacity: number;
-    type: "tilelayer" | string;
+    type: "tilelayer" | "objectgroup" | "group" | string;
     visible: boolean;
     width: number;
     x: number;
     y: number;
-    objects?: {
-      polygon: Vec2[]
-    }[]
+    offsetx?: number;
+    offsety?: number;
+    objects?: MapObject[];
+    layers?: Layer[];
+    draworder?: string;
   };
   
-  export type EmbeddedTileset = {
-    columns: number;
-    firstgid: number;
-    image: string;
-    imageheight: number;
-    imagewidth: number;
-    margin: number;
-    name: string;
-    spacing: number;
-    tilecount: number;
-    tileheight: number;
-    tilewidth: number;
-    transparentcolor: string;
-  };
+  // export type EmbeddedTileset = {
+  //   columns: number;
+  //   firstgid: number;
+  //   image: string;
+  //   imageheight: number;
+  //   imagewidth: number;
+  //   margin: number;
+  //   name: string;
+  //   spacing: number;
+  //   tilecount: number;
+  //   tileheight: number;
+  //   tilewidth: number;
+  //   transparentcolor: string;
+  // };
   
   export type ExternalTileset = {
     firstgid: number;
     source: string;
   };
   
-  export type Tileset = EmbeddedTileset | ExternalTileset;
+  export type Tileset = ExternalTileset;
   

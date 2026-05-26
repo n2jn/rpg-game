@@ -1,50 +1,63 @@
-import type { Layer, MapData, Tileset } from "@/types";
+import type { kctx } from "@/kaplay.ctx";
+import type { Layer, Tileset } from "@/types";
 
-/**
- * Extracts all layers from the provided map data.
- * @param map - The parsed JSON object representing the map.
- * @returns An array of Layer objects.
- */
-export function extractLayers(map: MapData): Layer[] {
-    return map.layers ?? [];
-  }
-  
-  /**
-   * Extracts all tilesets from the provided map data.
-   * @param map - The parsed JSON object representing the map.
-   * @returns An array of Tileset objects (embedded or external).
-   */
-  export function extractTilesets(map: MapData): Tileset[] {
-    return map.tilesets ?? [];
-  }
-  
-  /**
-   * Checks if the tileset is an embedded one (has a 'name' property).
-   * @param tileset - The tileset object to check.
-   * @returns True if it has a 'name' property, false otherwise.
-   */
-  export function isEmbeddedTileset(tileset: Tileset): tileset is Extract<Tileset, { name: string }> {
-    return 'name' in tileset;
-  }
-  
-  /**
-   * Returns the firstgid of a tileset, optionally filtered by name (for embedded only).
-   * @param tilesets - Array of tilesets from the map.
-   * @param name - (Optional) Name of the embedded tileset to find.
-   * @returns The firstgid or undefined if not found.
-   */
-  export function getFirstGrid(tilesets: Tileset[], name?: string): number | undefined {
-    for (const tileset of tilesets) {
-      if (name) {
-        if ('name' in tileset && tileset.name === name) {
-          return tileset.firstgid;
-        }
-      } else {
-        return tileset.firstgid;
+
+export const getTileset = (tile: number, tilesets: Tileset[]) => {
+  // Sort tilesets by firstgid to ensure correct order
+  const sortedTilesets = [...tilesets].sort((a, b) => a.firstgid - b.firstgid);
+
+  // Find the tileset where tile >= firstgid and tile < next tileset's firstgid
+  for (let i = 0; i < sortedTilesets.length; i++) {
+      const currentSet = sortedTilesets[i];
+      const nextSet = sortedTilesets[i + 1];
+
+      // If this is the last tileset or tile is before next tileset
+      if (!nextSet || tile < nextSet.firstgid) {
+          if (tile >= currentSet.firstgid) {
+              return currentSet;
+          }
       }
-    }
-    return undefined;
   }
+
+  // Fallback to first tileset if nothing found
+  return tilesets[0];
+}
+
+export const drawTiles = (
+  k: kctx,
+  layer: Layer,
+  tileheight: number,
+  tilewidth: number,
+  tilesets: Tileset[],
+) => {
+  if (!layer.data) return;
+
+  let nbOfDrawnTiles = 0;
+  const tilePos = k.vec2(layer.offsetx ?? 0, layer.offsety ?? 0);
+
+  for (const tile of layer.data) {
+      const tileset = getTileset(tile, tilesets)
+      if (nbOfDrawnTiles % layer.width === 0) {
+          tilePos.x = layer.offsetx ?? 0;
+          tilePos.y += tileheight;
+      } else {
+          tilePos.x += tilewidth;
+      }
+      nbOfDrawnTiles++;
+      if (tile === 0) continue;
+
+      const frame = tile - tileset.firstgid
+      const sprite = tileset.source.split('.')[0]
+
+      k.debug.log(sprite, frame, tilePos)
+
+      k.drawSprite({
+          sprite: sprite,
+          frame,
+          pos: tilePos,
+      });
+  }
+};
   
   
   /**
@@ -60,7 +73,16 @@ export function extractLayers(map: MapData): Layer[] {
   export function isBoundariesLayer(layer: Layer): boolean {
     return layer.name === 'Boundaries';
   }
-  
+
+  export function isDoorHitbox(layer: Layer): boolean {
+    return layer.name === 'Door Hitbox';
+  }
+
+
+  export function isHouseGroup(layer: Layer): boolean  {
+    return layer.name === 'Houses';
+  }
+
   /**
    * Checks if the given layer is a tile layer.
    */
@@ -75,7 +97,7 @@ export function extractLayers(map: MapData): Layer[] {
   export function isBuildingLayer(layer: Layer): boolean {
     return layer.name.includes('Building');
   }
-  
+
   
   /**
    * Gets object positions by name from a layer (e.g., all "Crab" spawns).

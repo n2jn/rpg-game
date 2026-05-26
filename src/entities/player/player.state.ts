@@ -4,17 +4,18 @@ import { playAttackAnimation, playDownAnimation, playIdleAnimation, playLeftAnim
 import { areAnyOfTheseKeysPressed } from "@/utils/input";
 import { playAnimIfNotPlaying } from "@/utils/animation";
 import type { GameObj } from "kaplay";
-import type { EnemyGameObj } from "../enemy";
 
-export const setPlayerState = (k: kctx, player: PlayerGameObj, enemy?: GameObj<EnemyGameObj>) => {
+export const setPlayerState = (k: kctx, player: GameObj<PlayerGameObj>) => {
     if (!player) return;
 
+    player.onUpdate(() => {
+        player.z = player.pos.y;
+    })
 
-    const hit = player.onCollide('enemyHitbox', async () => {
-        if (player.hp <= 0) {
+    const hit = player.onCollide('enemyHitbox', async (enemy) => {
+        if (isNaN(player.hp) || player.hp <= 0) {
             return;
         }
-
       
         const directionFromPlayer = player.pos.sub(enemy.pos).unit();
         const impulseForce = 100;
@@ -62,7 +63,6 @@ export const setPlayerState = (k: kctx, player: PlayerGameObj, enemy?: GameObj<E
 
     const run = player.onStateEnter("run", async () => {
         player.isRunning = !player.isRunning
-        k.debug.log(player.isRunning)
     })
 
     const roll = player.onStateEnter("roll", async () => {

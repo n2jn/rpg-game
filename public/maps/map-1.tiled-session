@@ -14,6 +14,11 @@
             "scaleInDock": 1,
             "scaleInEditor": 1
         },
+        "Tileset-Perfect-isometric.tsx": {
+            "dynamicWrapping": false,
+            "scaleInDock": 1.0588,
+            "scaleInEditor": 1
+        },
         "Tileset/Tileset Sheet - Testing.tsx": {
             "scaleInDock": 1
         },
@@ -29,23 +34,101 @@
             "scale": 3.0294,
             "selectedLayer": 2,
             "viewCenter": {
-                "x": 256.8165313263353,
+                "x": 255.49613784907905,
                 "y": 212.74839902290884
+            }
+        },
+        "blood-desert-tileset.tsx": {
+            "dynamicWrapping": false,
+            "scaleInDock": 1,
+            "scaleInEditor": 1
+        },
+        "blood-desert-tilesheet.tsx": {
+            "dynamicWrapping": false,
+            "scaleInDock": 1,
+            "scaleInEditor": 2.66
+        },
+        "camp-tileset.tsx": {
+            "dynamicWrapping": false,
+            "scaleInDock": 1,
+            "scaleInEditor": 1
+        },
+        "desert-tileset.tsx": {
+            "dynamicWrapping": false,
+            "scaleInDock": 1,
+            "scaleInEditor": 1
+        },
+        "map-encounter.json": {
+            "expandedGroupLayers": [
+                56,
+                5,
+                61,
+                50
+            ],
+            "scale": 2.13,
+            "selectedLayer": 41,
+            "viewCenter": {
+                "x": 153.05164319248826,
+                "y": 204.46009389671366
+            }
+        },
+        "map-encounter.tmx": {
+            "scale": 2.51,
+            "selectedLayer": 1,
+            "viewCenter": {
+                "x": 180.87649402390437,
+                "y": 264.34262948207174
+            }
+        },
+        "map-small.json": {
+            "scale": 1.95,
+            "selectedLayer": 57,
+            "viewCenter": {
+                "x": 245.6410256410257,
+                "y": 229.48717948717947
             }
         },
         "map-small.tmx": {
             "expandedGroupLayers": [
-                2
+                22,
+                2,
+                63
             ],
-            "scale": 3.3515,
-            "selectedLayer": 2,
+            "expandedObjectLayers": [
+                17,
+                76,
+                33,
+                22,
+                23,
+                75,
+                43,
+                77,
+                74,
+                63,
+                53,
+                73
+            ],
+            "scale": 3.02,
+            "selectedLayer": 59,
             "viewCenter": {
-                "x": 233.9251081605251,
-                "y": 195.28569297329554
+                "x": 202.64900662251657,
+                "y": 206.12582781456956
             }
+        },
+        "map_spritesheet.tsx": {
+            "dynamicWrapping": false,
+            "scaleInDock": 0.8428,
+            "scaleInEditor": 1
+        },
+        "town-spritesheet.tsx": {
+            "dynamicWrapping": false,
+            "scaleInDock": 1,
+            "scaleInEditor": 1
         }
     },
     "last.exportedFilePath": "/Users/n2jn/Documents/projects/shoot-game-app/public/maps",
+    "last.externalTilesetPath": "/Users/n2jn/Documents/projects/shoot-game-app/public/maps",
+    "last.imagePath": "/Users/n2jn/Documents/projects/shoot-game-app/public/maps",
     "map.lastUsedExportFilter": "JSON map files (*.tmj *.json)",
     "map.lastUsedFormat": "tmx",
     "map.tileHeight": 16,
@@ -57,9 +140,22 @@
     ],
     "project": "map-1.tiled-project",
     "recentFiles": [
-        "Tileset Sheet - Testing.tsx",
+        "map-small.json",
         "map-small.tmx",
-        "Town Tileset.tmx",
-        "Tileset/Town Tileset.tmx"
-    ]
+        "map-encounter.tmx",
+        "desert-tileset.tsx",
+        "camp-tileset.tsx",
+        "map-encounter.json",
+        "town-spritesheet.tsx",
+        "Tileset Sheet - Testing.tsx",
+        "map_spritesheet.tsx",
+        "Tileset-Perfect-isometric.tsx",
+        "blood-desert-tileset.tsx",
+        "blood-desert-tilesheet.tsx"
+    ],
+    "tileset.lastUsedFormat": "tsx",
+    "tileset.tileSize": {
+        "height": 16,
+        "width": 16
+    }
 }
