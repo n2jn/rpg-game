@@ -1,6 +1,6 @@
 import type { kctx } from "@/kaplay.ctx";
 import type { PlayerGameObj } from "./player";
-import { playAttackAnimation, playDownAnimation, playIdleAnimation, playLeftAnimation, playRightAnimation, playRollAnimation, playUpAnimation } from "./player.animations";
+import { playAttackAnimation, playDirectionalAnimation, playIdleAnimation, playRollAnimation } from "./player.animations";
 import { areAnyOfTheseKeysPressed } from "@/utils/input";
 import { playAnimIfNotPlaying } from "@/utils/animation";
 import type { GameObj } from "kaplay";
@@ -31,34 +31,26 @@ export const setPlayerState = (k: kctx, player: GameObj<PlayerGameObj>) => {
 
     const left = player.onStateEnter("left", async () => {
         if (areAnyOfTheseKeysPressed(k, ["down", "up"])) {
-            const directionVector = k.vec2(0, 0)
-            directionVector.x = -1
-            const unitVector = directionVector.unit();
-            player.move(unitVector.scale(player.speed))
+            player.move(k.vec2(-1, 0).unit().scale(player.speed))
             return;
         }
-
-        playLeftAnimation(k, player)
+        playDirectionalAnimation(k, player, "left")
     })
 
     const right = player.onStateEnter("right", async () => {
         if (areAnyOfTheseKeysPressed(k, ["down", "up"])) {
-            const directionVector = k.vec2(0, 0)
-            directionVector.x = 1
-            const unitVector = directionVector.unit();
-            player.move(unitVector.scale(player.speed))
+            player.move(k.vec2(1, 0).unit().scale(player.speed))
             return;
         }
-
-        playRightAnimation(k, player)
+        playDirectionalAnimation(k, player, "right")
     })
 
     const up = player.onStateEnter("up", async () => {
-        playUpAnimation(k, player)
+        playDirectionalAnimation(k, player, "up")
     })
 
     const down = player.onStateEnter("down", async () => {
-        playDownAnimation(k, player)
+        playDirectionalAnimation(k, player, "down")
     })
 
     const run = player.onStateEnter("run", async () => {

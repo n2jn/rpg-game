@@ -6,6 +6,7 @@ import type { PlayerGameObj } from "@/entities/player";
 import type { VillagerGameObj } from "@/entities/villager/villager";
 import type { kctx } from "@/kaplay.ctx";
 import { focusOnEntity } from "@/utils/camera";
+import { updateDepthSort } from "@/utils/depth";
 import type { AnchorComp, GameObj, PosComp, SpriteComp, ZComp } from "kaplay";
 
 
@@ -16,28 +17,10 @@ export function TownScene(k: kctx, map: GameObj<PosComp>, entities: {
     guns: GameObj<GunGameObj>[]
     enemies: GameObj<EnemyGameObj>[]
 }) {
-
-    // Cache previous z-index states to avoid unnecessary updates
     const previousZStates = new Map<GameObj, number>();
 
     k.onUpdate(() => {
-        const playerY = entities.player.pos.y;
-
-        for (const group of entities.houses) {
-            if (!group.children || group.children.length === 0) continue;
-
-            const groupBottomY = group.children[0].pos.y;
-            const newZ = playerY < groupBottomY ? playerY + 1 : groupBottomY;
-
-            if (previousZStates.get(group) !== newZ) {
-                group.z = newZ;
-                for (const child of group.children) {
-                    child.z = newZ;
-                }
-                previousZStates.set(group, newZ);
-            }
-        }
-
+        updateDepthSort(entities.houses, entities.player.pos.y, previousZStates)
         rotateGunOnMouseMove(k, entities.guns[0])
         focusOnEntity(k, entities.player, 2)
     })

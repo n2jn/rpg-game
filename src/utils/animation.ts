@@ -1,4 +1,4 @@
-import { type GameObj, type SpriteComp } from "kaplay";
+import { type GameObj, type SpriteComp, type Vec2 } from "kaplay";
 
 
 export const playAnim = (
@@ -16,4 +16,14 @@ export const playAnimIfNotPlaying = (
 ) => {
     if (gameObj.getCurAnim()?.name !== animName)
         gameObj.play(animName, { onEnd });
+};
+
+export const flipEntity = (
+    entity: { flipX: boolean; anchor: Vec2 },
+    direction: "left" | "right",
+    anchorRight: Vec2,
+    anchorLeft: Vec2
+) => {
+    entity.flipX = direction !== "right";
+    entity.anchor = direction === "right" ? anchorRight : anchorLeft;
 };

@@ -1,4 +1,4 @@
-import {  makePlayerWithSword, type PlayerGameObj } from "@/entities/player";
+import { makePlayer, type PlayerGameObj } from "@/entities/player";
 import type { kctx } from "@/kaplay.ctx";
 import { playAnimIfNotPlaying } from "@/utils/animation";
 import { focusOnEntity } from "@/utils/camera";
@@ -61,43 +61,35 @@ export function PlayerWithSwordScene(k: kctx, map: GameObj<PosComp>) {
 
 
     k.load(new Promise((resolve) => {
-        entities.anim1 = map.add(makePlayerWithSword(k, k.vec2(100, 200)))
-        entities.anim2 = map.add(makePlayerWithSword(k, k.vec2(140, 200)))
-        entities.anim3 = map.add(makePlayerWithSword(k, k.vec2(180, 200)))
-        entities.anim4 = map.add(makePlayerWithSword(k, k.vec2(220, 200)))
-        entities.anim5 = map.add(makePlayerWithSword(k, k.vec2(260, 200)))
-        entities.anim6 = map.add(makePlayerWithSword(k, k.vec2(300, 200)))
-       
-        
-        entities.anim7 = map.add(makePlayerWithSword(k, k.vec2(100, 240)))
-        entities.anim8 = map.add(makePlayerWithSword(k, k.vec2(140, 240)))
-        entities.anim9 = map.add(makePlayerWithSword(k, k.vec2(180, 240)))
-        entities.anim10 = map.add(makePlayerWithSword(k, k.vec2(220, 240)))
-        entities.anim11 = map.add(makePlayerWithSword(k, k.vec2(260, 240)))
-        entities.anim12 = map.add(makePlayerWithSword(k, k.vec2(300, 240)))
-        
-        entities.anim13 = map.add(makePlayerWithSword(k, k.vec2(100, 280)))
-        entities.anim14 = map.add(makePlayerWithSword(k, k.vec2(140, 280)))
-        entities.anim15 = map.add(makePlayerWithSword(k, k.vec2(180, 280)))
-        entities.anim16 = map.add(makePlayerWithSword(k, k.vec2(220, 280)))
-        entities.anim17 = map.add(makePlayerWithSword(k, k.vec2(260, 280)))
-        entities.anim18 = map.add(makePlayerWithSword(k, k.vec2(300, 280)))
-        
-        entities.anim19 = map.add(makePlayerWithSword(k, k.vec2(100, 320)))
-        entities.anim20 = map.add(makePlayerWithSword(k, k.vec2(140, 320)))
-        entities.anim21 = map.add(makePlayerWithSword(k, k.vec2(180, 320)))
-        entities.anim22 = map.add(makePlayerWithSword(k, k.vec2(220, 320)))
-        entities.anim23 = map.add(makePlayerWithSword(k, k.vec2(260, 320)))
-        entities.anim24 = map.add(makePlayerWithSword(k, k.vec2(300, 320)))
+        entities.anim1 = map.add(makePlayer(k, k.vec2(100, 200), true))
+        entities.anim2 = map.add(makePlayer(k, k.vec2(140, 200), true))
+        entities.anim3 = map.add(makePlayer(k, k.vec2(180, 200), true))
+        entities.anim4 = map.add(makePlayer(k, k.vec2(220, 200), true))
+        entities.anim5 = map.add(makePlayer(k, k.vec2(260, 200), true))
+        entities.anim6 = map.add(makePlayer(k, k.vec2(300, 200), true))
 
-        // flipPlayer(k, entities.anim19)
-        // flipPlayer(k, entities.anim20)
-        // flipPlayer(k, entities.anim21)
-        // flipPlayer(k, entities.anim22)
-        // flipPlayer(k, entities.anim23)
-        // flipPlayer(k, entities.anim24)
+        entities.anim7 = map.add(makePlayer(k, k.vec2(100, 240), true))
+        entities.anim8 = map.add(makePlayer(k, k.vec2(140, 240), true))
+        entities.anim9 = map.add(makePlayer(k, k.vec2(180, 240), true))
+        entities.anim10 = map.add(makePlayer(k, k.vec2(220, 240), true))
+        entities.anim11 = map.add(makePlayer(k, k.vec2(260, 240), true))
+        entities.anim12 = map.add(makePlayer(k, k.vec2(300, 240), true))
 
-        entities.anim25 = map.add(makePlayerWithSword(k, k.vec2(140, 350)))
+        entities.anim13 = map.add(makePlayer(k, k.vec2(100, 280), true))
+        entities.anim14 = map.add(makePlayer(k, k.vec2(140, 280), true))
+        entities.anim15 = map.add(makePlayer(k, k.vec2(180, 280), true))
+        entities.anim16 = map.add(makePlayer(k, k.vec2(220, 280), true))
+        entities.anim17 = map.add(makePlayer(k, k.vec2(260, 280), true))
+        entities.anim18 = map.add(makePlayer(k, k.vec2(300, 280), true))
+
+        entities.anim19 = map.add(makePlayer(k, k.vec2(100, 320), true))
+        entities.anim20 = map.add(makePlayer(k, k.vec2(140, 320), true))
+        entities.anim21 = map.add(makePlayer(k, k.vec2(180, 320), true))
+        entities.anim22 = map.add(makePlayer(k, k.vec2(220, 320), true))
+        entities.anim23 = map.add(makePlayer(k, k.vec2(260, 320), true))
+        entities.anim24 = map.add(makePlayer(k, k.vec2(300, 320), true))
+
+        entities.anim25 = map.add(makePlayer(k, k.vec2(140, 350), true))
 
         resolve("ok");
     }))

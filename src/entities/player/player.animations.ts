@@ -1,18 +1,12 @@
 import type { kctx } from "@/kaplay.ctx";
 import type { PlayerGameObj } from "./player";
-import { playAnimIfNotPlaying } from "@/utils/animation";
+import { flipEntity, playAnimIfNotPlaying } from "@/utils/animation";
 
-const flipPlayer = (k: kctx, player: PlayerGameObj, direction?: 'left' | 'right') => {
-    const flipX = direction === 'right'
+type Direction = "left" | "right" | "up" | "down";
 
-    if (flipX) {
-      player.flipX = false;
-      player.anchor = k.vec2(-0.39, 0.05);
-      return;
-    }
-    player.flipX = true
-    player.anchor = k.vec2(0.39, 0.05);
-  }
+const flipPlayer = (k: kctx, player: PlayerGameObj, direction: "left" | "right") => {
+    flipEntity(player, direction, k.vec2(-0.39, 0.05), k.vec2(0.39, 0.05));
+}
 
 const getPlayerMove = (k: kctx, player: PlayerGameObj) => {
     const speed = player.isRunning ? player.speed * 1.5 : player.speed
@@ -40,54 +34,18 @@ const getPlayerSwordHitBox = (k: kctx, player: PlayerGameObj) => {
 }
 
 export const playIdleAnimation = (k: kctx, player: PlayerGameObj) => {
-    const anim = `${player.direction}-idle`;
-
-    playAnimIfNotPlaying(player, anim);    
+    playAnimIfNotPlaying(player, `${player.direction}-idle`);
 }
 
+export const playDirectionalAnimation = (k: kctx, player: PlayerGameObj, dir: Direction) => {
+    player.direction = dir;
+    const anim = player.isRunning ? `${dir}-run` : `${dir}-walk`;
 
-export const playLeftAnimation = (k: kctx, player: PlayerGameObj) => {
-    player.direction = "left";
+    if (dir === "left" || dir === "right") flipPlayer(k, player, dir);
 
-    const anim = player.isRunning ? "left-run" : "left-walk"
-    flipPlayer(k, player, "left")
     playAnimIfNotPlaying(player, anim);
-    
-    const newPos = getPlayerMove(k, player)
-    player.move(newPos);
-} 
-
-export const playRightAnimation = (k: kctx, player: PlayerGameObj) => {
-    player.direction = "right";
-
-    const anim = player.isRunning ? "right-run" : "right-walk"
-    flipPlayer(k, player, "right")
-    playAnimIfNotPlaying(player, anim);
-
-    const newPos = getPlayerMove(k, player)
-    player.move(newPos);
-} 
-
-export const playUpAnimation = (k: kctx, player: PlayerGameObj) => {
-    player.direction = "up";
-
-    const anim = player.isRunning ? "up-run" : "up-walk"
-    playAnimIfNotPlaying(player, anim);
-
-    const newPos = getPlayerMove(k, player)
-    player.move(newPos);
-} 
-
-
-export const playDownAnimation = (k: kctx, player: PlayerGameObj) => {
-    player.direction = "down";
-    const anim = player.isRunning ? "down-run" : "down-walk"
-    playAnimIfNotPlaying(player, anim);
-
-    const newPos = getPlayerMove(k, player)
-    player.move(newPos);
-} 
-
+    player.move(getPlayerMove(k, player));
+}
 
 export const playRollAnimation = (k: kctx, player: PlayerGameObj) => {
     const animRoll = `${player.direction}-roll`;
@@ -98,9 +56,8 @@ export const playRollAnimation = (k: kctx, player: PlayerGameObj) => {
     const update = k.onUpdate(() => {
         const newPos = getPlayerMove(k, player)
         player.move(newPos);
-
     })
-    
+
     playAnimIfNotPlaying(player, animRoll, () => {
         update.cancel()
         player.isRolling = false;
@@ -111,7 +68,7 @@ export const playRollAnimation = (k: kctx, player: PlayerGameObj) => {
 export const playAttackAnimation = (k: kctx, player: PlayerGameObj) => {
     const animAttack = player.isAttacking ? `${player.direction}-attack-2` : `${player.direction}-attack-1`;
     const animIdle = `${player.direction}-idle`;
-    const attackId =  player.isAttacking ? "swordHitbox-2" : "swordHitbox-1"
+    const attackId = player.isAttacking ? "swordHitbox-2" : "swordHitbox-1"
 
     k.destroyAll("swordHitbox-2")
     k.destroyAll("swordHitbox-1")
@@ -126,7 +83,7 @@ export const playAttackAnimation = (k: kctx, player: PlayerGameObj) => {
         "swordHitbox",
         attackId
     ]);
-    
+
     playAnimIfNotPlaying(player, animAttack, () => {
         k.destroyAll("swordHitbox")
         player.isAttacking = false;

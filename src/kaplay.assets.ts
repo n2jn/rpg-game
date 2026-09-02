@@ -158,39 +158,22 @@ export const loadAssets = async (k: kctx) => {
    * Villager
    */
 
-  k.loadSprite('axe-man', "./sprites/villagers/axe-man-tileset.png", {
-    sliceX: 8,
-    sliceY: 2,
-    anims: {
-      idle: { from: 0, to: 7, loop: true, speed: 10 },
-      walk: { from: 8, to: 14, speed: 10 }
-    }
-  })
+  const loadVillagerSprite = (name: string, path: string) => {
+    k.loadSprite(name, path, {
+      sliceX: 8,
+      sliceY: 2,
+      anims: {
+        idle: { from: 0, to: 7, loop: true, speed: 10 },
+        walk: { from: 8, to: 14, speed: 10 },
+      },
+    });
+  };
 
-  k.loadSprite('book-man', "./sprites/villagers/book-man-tileset.png", {
-    sliceX: 8,
-    sliceY: 2,
-    anims: {
-      idle: { from: 0, to: 7, loop: true, speed: 10 },
-      walk: { from: 8, to: 14, speed: 10 }
-    }
-  })
-  k.loadSprite('fruitbasket-man', "./sprites/villagers/fruitbasket-man-tileset.png", {
-    sliceX: 8,
-    sliceY: 2,
-    anims: {
-      idle: { from: 0, to: 7, loop: true, speed: 10 },
-      walk: { from: 8, to: 14, speed: 10 }
-    }
-  })
-  k.loadSprite('headphone-man', "./sprites/villagers/headphone-man-tileset.png", {
-    sliceX: 8,
-    sliceY: 2,
-    anims: {
-      idle: { from: 0, to: 7, loop: true, speed: 10 },
-      walk: { from: 8, to: 14, speed: 10 }
-    }
-  })
+  loadVillagerSprite('axe-man', "./sprites/villagers/axe-man-tileset.png")
+  loadVillagerSprite('book-man', "./sprites/villagers/book-man-tileset.png")
+  loadVillagerSprite('fruitbasket-man', "./sprites/villagers/fruitbasket-man-tileset.png")
+  loadVillagerSprite('headphone-man', "./sprites/villagers/headphone-man-tileset.png")
+
   k.loadSprite('leader-man', "./sprites/villagers/leader-man-tileset.png", {
     sliceX: 24,
     sliceY: 2,
