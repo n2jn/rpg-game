@@ -2,6 +2,7 @@ import type { kctx } from "@/kaplay.ctx";
 import type { GameObj, PosComp } from "kaplay";
 
 export const focusOnEntity = (k: kctx, entity?: GameObj<PosComp> | null, zoomValue?: number) => {
+    if (!entity) return;
     const cameraZoomValue = zoomValue || 5;
 
     if (k.getCamScale().x !== cameraZoomValue) {

@@ -1,4 +1,4 @@
-import { makePlayerWithSword } from "@/entities/player";
+import { makePlayer } from "@/entities/player";
 import { setPlayerBindings } from "@/entities/player/player.bindings";
 import { setPlayerState } from "@/entities/player/player.state";
 import type { kctx } from "@/kaplay.ctx";
@@ -19,7 +19,7 @@ export default function World(k: kctx) {
 
         const entityRegistry = {
             "P": (k: kctx, x: number, y: number) =>
-                makePlayerWithSword(k, k.vec2(x, y)),
+                makePlayer(k, k.vec2(x, y), true),
             "V": (k: kctx, x: number, y: number) =>
                 makeVilager(k, k.vec2(x, y), 'axe'), // Default villager type
             "E": (k: kctx, x: number, y: number) => {
@@ -38,30 +38,26 @@ export default function World(k: kctx) {
         const mapInstance = await loadMap(k, "./maps/map-small.json", entityRegistry);
 
         for (const gun of mapInstance.entities.guns) {
-            setGunState(k, gun)
+            setGunState(k, gun as any)
         }
 
-        // Set player state and bindings after creation
         if (mapInstance.entities.player) {
-          
             setPlayerState(k, mapInstance.entities.player);
             setPlayerBindings(k, mapInstance.entities.player);
         }
 
         for (const enemy of mapInstance.entities.enemies) {
-            setEnemyControls(k, enemy, mapInstance.entities.player)
+            setEnemyControls(k, enemy, mapInstance.entities.player!)
         }
 
-        // Prepare entities structure for TownScene
         const entities = {
-            player: mapInstance.entities.player,
+            player: mapInstance.entities.player!,
             houses: mapInstance.objects,
-            guns: mapInstance.entities.guns,
+            guns: mapInstance.entities.guns as any,
             villagers: mapInstance.entities.villagers,
             enemies: mapInstance.entities.enemies
         };
 
-     
         TownScene(k, mapInstance.root, entities);
         
     };

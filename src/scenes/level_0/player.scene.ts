@@ -57,19 +57,19 @@ export function PlayerScene(k: kctx, map: GameObj<PosComp>) {
     k.onUpdate(() => {
         const cameraZoomValue = 2;
         focusOnEntity(k, entities.anim1, cameraZoomValue)
-          
-        playAnimIfNotPlaying(entities.anim1, "down-idle")
-        playAnimIfNotPlaying(entities.anim2, "down-walk")
-        playAnimIfNotPlaying(entities.anim3, "down-run")
-        playAnimIfNotPlaying(entities.anim4, "down-roll")
-        playAnimIfNotPlaying(entities.anim5, "right-idle")
-        playAnimIfNotPlaying(entities.anim6, "right-walk")
-        playAnimIfNotPlaying(entities.anim7, "right-run")
-        playAnimIfNotPlaying(entities.anim8, "right-roll")
-        playAnimIfNotPlaying(entities.anim9, "up-idle")
-        playAnimIfNotPlaying(entities.anim10, "up-walk")
-        playAnimIfNotPlaying(entities.anim11, "up-run")
-        playAnimIfNotPlaying(entities.anim12, "up-roll")
-        playAnimIfNotPlaying(entities.anim13, "death")
+
+        playAnimIfNotPlaying(entities.anim1!, "down-idle")
+        playAnimIfNotPlaying(entities.anim2!, "down-walk")
+        playAnimIfNotPlaying(entities.anim3!, "down-run")
+        playAnimIfNotPlaying(entities.anim4!, "down-roll")
+        playAnimIfNotPlaying(entities.anim5!, "right-idle")
+        playAnimIfNotPlaying(entities.anim6!, "right-walk")
+        playAnimIfNotPlaying(entities.anim7!, "right-run")
+        playAnimIfNotPlaying(entities.anim8!, "right-roll")
+        playAnimIfNotPlaying(entities.anim9!, "up-idle")
+        playAnimIfNotPlaying(entities.anim10!, "up-walk")
+        playAnimIfNotPlaying(entities.anim11!, "up-run")
+        playAnimIfNotPlaying(entities.anim12!, "up-roll")
+        playAnimIfNotPlaying(entities.anim13!, "death")
       });
 }

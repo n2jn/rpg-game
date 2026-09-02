@@ -134,7 +134,7 @@ function processSpawnpoints(
   entityRegistry: Record<string, EntityFactory>,
   parent: GameObj
 ): MapInstance["entities"] {
-  const entities = {
+  const entities: MapInstance["entities"] = {
     player: null,
     villagers: [],
     enemies: [],
@@ -160,11 +160,11 @@ function processSpawnpoints(
 
     // Categorize by type prefix
     if (typePrefix === "P") {
-      entities.player = entity;
+      entities.player = entity as NonNullable<typeof entities.player>;
     } else if (typePrefix === "V") {
-      entities.villagers.push(entity);
+      entities.villagers.push(entity as typeof entities.villagers[number]);
     } else if (typePrefix === "E") {
-      entities.enemies.push(entity);
+      entities.enemies.push(entity as typeof entities.enemies[number]);
     } else if (typePrefix === "G") {
       entities.guns.push(entity);
     }
@@ -207,6 +207,6 @@ export async function loadMap(
   return {
     root,
     entities,
-    objects
+    objects: objects as MapInstance["objects"]
   };
 }

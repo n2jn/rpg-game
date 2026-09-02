@@ -30,29 +30,28 @@ export function EnemyScene(k: kctx, map: GameObj<PosComp>) {
 
 
       k.load(new Promise((resolve) => {
-        entities.anim1 = map.add(makeEnemy(k, k.vec2(0, 0)))
-        entities.anim2 = map.add(makeEnemy(k, k.vec2(50, 0)))
-        entities.anim3 = map.add(makeEnemy(k, k.vec2(100, 0)))
-        entities.anim4 = map.add(makeEnemy(k, k.vec2(150, 0)))
-        entities.anim5 = map.add(makeEnemy(k, k.vec2(200, 0)))
-        entities.anim6 = map.add(makeEnemy(k, k.vec2(250, 0)))
-        entities.anim7 = map.add(makeEnemy(k, k.vec2(0, 50)))
-        entities.anim8 = map.add(makeEnemy(k, k.vec2(50, 50)))
-        entities.anim9 = map.add(makeEnemy(k, k.vec2(100, 50)))
-        flipEnemy(k, entities.anim1, "left")
+        entities.anim1 = map.add(makeEnemy(k, k.vec2(0, 0))) as any
+        entities.anim2 = map.add(makeEnemy(k, k.vec2(50, 0))) as any
+        entities.anim3 = map.add(makeEnemy(k, k.vec2(100, 0))) as any
+        entities.anim4 = map.add(makeEnemy(k, k.vec2(150, 0))) as any
+        entities.anim5 = map.add(makeEnemy(k, k.vec2(200, 0))) as any
+        entities.anim6 = map.add(makeEnemy(k, k.vec2(250, 0))) as any
+        entities.anim7 = map.add(makeEnemy(k, k.vec2(0, 50))) as any
+        entities.anim8 = map.add(makeEnemy(k, k.vec2(50, 50))) as any
+        entities.anim9 = map.add(makeEnemy(k, k.vec2(100, 50))) as any
+        flipEnemy(k, entities.anim1!, "left")
         resolve("ok");
     }))
 
     k.onUpdate(() => {
-          
-        playAnimIfNotPlaying(entities.anim1, "anim1")
-        playAnimIfNotPlaying(entities.anim2, "anim2")
-        playAnimIfNotPlaying(entities.anim3, "anim3")
-        playAnimIfNotPlaying(entities.anim4, "anim4")
-        playAnimIfNotPlaying(entities.anim5, "anim5")
-        playAnimIfNotPlaying(entities.anim6, "anim6")
-        playAnimIfNotPlaying(entities.anim7, "anim7")
-        playAnimIfNotPlaying(entities.anim8, "anim8")
-        playAnimIfNotPlaying(entities.anim9, "anim9")
+        playAnimIfNotPlaying(entities.anim1!, "anim1")
+        playAnimIfNotPlaying(entities.anim2!, "anim2")
+        playAnimIfNotPlaying(entities.anim3!, "anim3")
+        playAnimIfNotPlaying(entities.anim4!, "anim4")
+        playAnimIfNotPlaying(entities.anim5!, "anim5")
+        playAnimIfNotPlaying(entities.anim6!, "anim6")
+        playAnimIfNotPlaying(entities.anim7!, "anim7")
+        playAnimIfNotPlaying(entities.anim8!, "anim8")
+        playAnimIfNotPlaying(entities.anim9!, "anim9")
       });
 }

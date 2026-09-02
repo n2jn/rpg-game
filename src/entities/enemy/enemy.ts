@@ -29,14 +29,16 @@ export type EnemyGameObj = GameObj<
   }
 > | null;
 
+type EnemySelf = NonNullable<EnemyGameObj>;
+type SlamDirection = "left" | "right";
 
-const getEnemySlamHitBox = (k: kctx, player: EnemyGameObj) => {
-  const posMap = {
-      ["left"]: [k.vec2(0), k.vec2(-50, 10),  k.vec2(-5, 30)],
-      ["right"]: [k.vec2(0), k.vec2(50, 10),  k.vec2(5, 30)],
+const getEnemySlamHitBox = (k: kctx, enemy: EnemySelf) => {
+  const posMap: Record<SlamDirection, Vec2[]> = {
+    "left": [k.vec2(0), k.vec2(-50, 10), k.vec2(-5, 30)],
+    "right": [k.vec2(0), k.vec2(50, 10), k.vec2(5, 30)],
   }
 
-  return posMap[player.direction]
+  return posMap[enemy.direction as SlamDirection]
 }
 
 export const makeEnemy = (k: kctx, pos: Vec2) => {
@@ -70,7 +72,7 @@ export const makeEnemy = (k: kctx, pos: Vec2) => {
       isDying: false,
       chaseDistance: 80,
       attackDistance: 25,
-      spin() {
+      spin(this: EnemySelf) {
         if (this.isAttacking) return;
         this.isAttacking = true
 
@@ -92,7 +94,6 @@ export const makeEnemy = (k: kctx, pos: Vec2) => {
           ]);
           k.wait(0.75, () => hitbox.destroy())
 
-
           playAnimIfNotPlaying(this, 'spin', () => {
             const vfx = this.add([
               k.sprite('warrior-spin-vfx'),
@@ -108,7 +109,7 @@ export const makeEnemy = (k: kctx, pos: Vec2) => {
           })
         })
       },
-      slam() {
+      slam(this: EnemySelf) {
         if (this.isAttacking) return;
         this.isAttacking = true
         playAnimIfNotPlaying(this, 'attack-start', () => {
@@ -121,12 +122,10 @@ export const makeEnemy = (k: kctx, pos: Vec2) => {
 
             const hitboxShape = getEnemySlamHitBox(k, this)
 
-
             const hitbox = this.add([
               k.area({ shape: new k.Polygon(hitboxShape), isSensor: true }),
               "enemyHitbox",
             ]);
-            hitbox.flipX = this.flipX
             k.wait(0.75, () => hitbox.destroy())
             playAnimIfNotPlaying(vfx, 'start', () => {
               vfx.destroy()
@@ -136,33 +135,29 @@ export const makeEnemy = (k: kctx, pos: Vec2) => {
             })
           })
         })
-
       },
-      hunt(player: GameObj<PlayerGameObj>) {
+      hunt(this: EnemySelf, player: GameObj<PlayerGameObj>) {
         this.isAttacking = false
         const dir = player.pos.sub(this.pos).unit();
 
         playWalkAnimation(k, this, dir.x < 0 ? "left" : "right")
         this.move(dir.x * this.speed * 1.2, dir.y * this.speed * 1.2);
       },
-      patrol() {
+      patrol(this: EnemySelf) {
         this.isAttacking = false
         const now = k.time();
 
-        // currently idling
         if (isIdle) {
-          if (now < idleUntil) return; // just wait
+          if (now < idleUntil) return;
           isIdle = false;
           patrolDir = k.vec2(Math.random() * 2 - 1, Math.random() * 2 - 1).unit();
           lastPatrolChange = now;
         }
 
-        // time to go idle
         if (now - lastPatrolChange > 3) {
           isIdle = true;
-          idleUntil = now + 2; // idle for 2 seconds
+          idleUntil = now + 2;
           playIdleAnimation(k, this)
-
           return;
         }
         playWalkAnimation(k, this, patrolDir.x < 0 ? "left" : "right")

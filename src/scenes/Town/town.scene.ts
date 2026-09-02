@@ -10,7 +10,7 @@ import { updateDepthSort } from "@/utils/depth";
 import type { AnchorComp, GameObj, PosComp, SpriteComp, ZComp } from "kaplay";
 
 
-export function TownScene(k: kctx, map: GameObj<PosComp>, entities: {
+export function TownScene(k: kctx, _map: GameObj<PosComp>, entities: {
     houses: GameObj<PosComp | SpriteComp | ZComp | AnchorComp>[]
     player: GameObj<PlayerGameObj>
     villagers: GameObj<VillagerGameObj>[]
@@ -25,7 +25,7 @@ export function TownScene(k: kctx, map: GameObj<PosComp>, entities: {
         focusOnEntity(k, entities.player, 2)
     })
 
-    k.onClick(() => {
+    k.onMousePress("left", () => {
         fireBulletOnMousePress(k, entities.guns[0])
     })
 }

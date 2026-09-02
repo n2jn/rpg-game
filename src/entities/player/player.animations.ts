@@ -17,7 +17,7 @@ const getPlayerMove = (k: kctx, player: PlayerGameObj) => {
         ["down"]: k.vec2(0, speed)
     }
 
-    return posMap[player.direction]
+    return posMap[player.direction as Direction]
 }
 
 const getPlayerSwordHitBox = (k: kctx, player: PlayerGameObj) => {
@@ -30,10 +30,10 @@ const getPlayerSwordHitBox = (k: kctx, player: PlayerGameObj) => {
         ["down"]: k.vec2(playerPos.x - 7, playerPos.y + 15)
     }
 
-    return posMap[player.direction]
+    return posMap[player.direction as Direction]
 }
 
-export const playIdleAnimation = (k: kctx, player: PlayerGameObj) => {
+export const playIdleAnimation = (_k: kctx, player: PlayerGameObj) => {
     playAnimIfNotPlaying(player, `${player.direction}-idle`);
 }
 

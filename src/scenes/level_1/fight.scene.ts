@@ -1,38 +1,25 @@
-import { makeEnemy, type EnemyGameObj } from "@/entities/enemy/enemy";
+import { makeEnemy } from "@/entities/enemy/enemy";
 import { setEnemyControls } from "@/entities/enemy/enemy.controls";
-import { makePlayer, type PlayerGameObj } from "@/entities/player/player";
-import {  setPlayerBindings } from "@/entities/player/player.bindings";
+import { makePlayer } from "@/entities/player/player";
+import { setPlayerBindings } from "@/entities/player/player.bindings";
 import { setPlayerState } from "@/entities/player/player.state";
 import type { kctx } from "@/kaplay.ctx";
 import { focusOnEntity } from "@/utils/camera";
 import type { GameObj, PosComp } from "kaplay";
 
 export function FightScene(k: kctx, map: GameObj<PosComp>) {
-    const entities: {
-        player: GameObj<PlayerGameObj> | null;
-        enemy: GameObj<EnemyGameObj> | null;
+    k.load(new Promise((resolve) => {
+        const player = map.add(makePlayer(k, k.vec2(100, 100), true))
+        const enemy = map.add(makeEnemy(k, k.vec2(50, 100)))
 
-      } = {
-        player: null,
-        enemy: null,
-      };
+        setPlayerState(k, player as any)
+        setPlayerBindings(k, player as any)
+        setEnemyControls(k, enemy as any, player as any)
 
-      k.load(new Promise((resolve) => {
-        entities.player = map.add(makePlayer(k, k.vec2(100, 100), true))
-        entities.enemy = map.add(makeEnemy(k, k.vec2(50, 100)))
-        
-        setPlayerState(k, entities.player)
-        setPlayerBindings(k, entities.player)
+        k.onUpdate(() => {
+            focusOnEntity(k, player as any, 3)
+        })
 
-        setEnemyControls(k, entities.enemy, entities.player)
-
-       
-        resolve("ok"); 
+        resolve("ok");
     }))
-
-    k.onUpdate(() => {
-      
-      focusOnEntity(k, entities.player, 3)
-
-    })
 }

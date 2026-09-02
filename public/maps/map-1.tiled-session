@@ -3,10 +3,10 @@
         "height": 4300,
         "width": 2
     },
-    "activeFile": "Town Tileset.tmx",
+    "activeFile": "map-small.tmx",
     "expandedProjectPaths": [
-        "Tileset",
-        "."
+        ".",
+        "Tileset"
     ],
     "fileStates": {
         "Tileset Sheet - Testing.tsx": {
@@ -65,6 +65,15 @@
                 61,
                 50
             ],
+            "expandedObjectLayers": [
+                56,
+                62,
+                64,
+                66,
+                65,
+                50,
+                53
+            ],
             "scale": 2.13,
             "selectedLayer": 41,
             "viewCenter": {
@@ -111,8 +120,8 @@
             "scale": 3.02,
             "selectedLayer": 59,
             "viewCenter": {
-                "x": 202.64900662251657,
-                "y": 206.12582781456956
+                "x": 35.76158940397351,
+                "y": 193.37748344370863
             }
         },
         "map_spritesheet.tsx": {
@@ -134,19 +143,19 @@
     "map.tileHeight": 16,
     "map.tileWidth": 16,
     "openFiles": [
-        "Town Tileset.tmx",
+        "town-spritesheet.tsx",
         "map-small.tmx",
-        "Tileset Sheet - Testing.tsx"
+        "map-encounter.json"
     ],
     "project": "map-1.tiled-project",
     "recentFiles": [
-        "map-small.json",
+        "town-spritesheet.tsx",
+        "map-encounter.json",
         "map-small.tmx",
+        "map-small.json",
         "map-encounter.tmx",
         "desert-tileset.tsx",
         "camp-tileset.tsx",
-        "map-encounter.json",
-        "town-spritesheet.tsx",
         "Tileset Sheet - Testing.tsx",
         "map_spritesheet.tsx",
         "Tileset-Perfect-isometric.tsx",

@@ -7,7 +7,7 @@ export const flipEnemy = (k: kctx, enemy: GameObj<EnemyGameObj>, direction: 'lef
     flipEntity(enemy, direction, k.vec2(0.02, 0.25), k.vec2(-0.02, 0.25));
 }
 
-export const playIdleAnimation = (k: kctx, enemy: GameObj<EnemyGameObj>) => {
+export const playIdleAnimation = (_k: kctx, enemy: GameObj<EnemyGameObj>) => {
     playAnimIfNotPlaying(enemy, 'idle');
 }
 

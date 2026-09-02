@@ -19,7 +19,7 @@ export const playAnimIfNotPlaying = (
 };
 
 export const flipEntity = (
-    entity: { flipX: boolean; anchor: Vec2 },
+    entity: { flipX: boolean; anchor: Vec2 | string },
     direction: "left" | "right",
     anchorRight: Vec2,
     anchorLeft: Vec2

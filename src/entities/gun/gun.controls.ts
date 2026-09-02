@@ -38,7 +38,6 @@ export const rotateGunOnMouseMove = (k: kctx, gun: GunGameObj) => {
 
 export const fireBulletOnMousePress = (k: kctx, gun: GunGameObj) => {
     if (!gun.attachedTo) return;
-    const direction = k.mousePos().sub(gun.screenPos);
     // let anchor = k.vec2(0, 0)
     // if (
     //     !(direction.angle() >= -90 && direction.angle() <= 90)

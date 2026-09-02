@@ -6,7 +6,6 @@ import Town from "./scenes/Town";
 import Camp from "./scenes/Camp";
 
 import { loadTownAssets } from "./scenes/Town/town.assets";
-import { loadCampAssets } from "./scenes/Camp/camp.assets";
 
 
 export default async function initGame() {
@@ -18,8 +17,8 @@ export default async function initGame() {
       k.scene("level_1", Level_1(k))
       k.scene("town", Town(k))
       k.scene("camp", Camp(k))
+      loadAssets(k)
       loadTownAssets(k)
-     // loadCampAssets(k)
 
       resolve("ok");
     })
