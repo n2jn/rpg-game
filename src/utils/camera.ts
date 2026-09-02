@@ -4,7 +4,7 @@ import type { GameObj, PosComp } from "kaplay";
 export const focusOnEntity = (k: kctx, entity?: GameObj<PosComp> | null, zoomValue?: number) => {
     const cameraZoomValue = zoomValue || 5;
 
-    if (k.vec2(cameraZoomValue) !== k.getCamScale()) {
+    if (k.getCamScale().x !== cameraZoomValue) {
         k.setCamScale(k.vec2(cameraZoomValue));
       }
       if (!k.getCamPos().eq(entity.pos)) {
@@ -24,7 +24,7 @@ export const focusOnMouse = (k: kctx, zoomValue?: number) => {
 
   const direction = k.mousePos().sub(k.getCamPos());
 
-  if (k.vec2(cameraZoomValue) !== k.getCamScale()) {
+  if (k.getCamScale().x !== cameraZoomValue) {
       k.setCamScale(k.vec2(cameraZoomValue));
     }
     if (!k.getCamPos().eq(direction)) {

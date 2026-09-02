@@ -21,8 +21,6 @@ export const setEnemyControls = (k: kctx, enemy: GameObj<EnemyGameObj>, player: 
     let lastAIUpdate = 0;
 
     const hit = enemy.onCollide("swordHitbox", async () => {
-
-        k.debug.log('collided')
         if (enemy.hp <= 0) {
             return;
         }
@@ -59,6 +57,7 @@ export const setEnemyControls = (k: kctx, enemy: GameObj<EnemyGameObj>, player: 
         rs.state.health = enemy.hp;
         rs.state.playerClose = enemy.pos.dist(player.pos) < 20;
         rs.state.playerVisible = enemy.pos.dist(player.pos) < 100;
+        rs.state.playerWeak = player.hp < 30;
         rs.execute();
 
         const dir = player.pos.sub(enemy.pos).unit();
@@ -70,10 +69,6 @@ export const setEnemyControls = (k: kctx, enemy: GameObj<EnemyGameObj>, player: 
             }
             enemy.slam(player)
             return;
-        }
-        if (rs.minimumGradeForFacts("attack", "attack_ok") > 0) {
-            enemy.spin(player);
-            return
         }
         if (rs.minimumGradeForFacts("hunt", "hunt_ok") > 0) {
             enemy.hunt(player);

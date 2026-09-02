@@ -23,14 +23,12 @@ export function TownScene(k: kctx, map: GameObj<PosComp>, entities: {
     k.onUpdate(() => {
         const playerY = entities.player.pos.y;
 
-        // Update z-index for houses
         for (const group of entities.houses) {
             if (!group.children || group.children.length === 0) continue;
 
             const groupBottomY = group.children[0].pos.y;
             const newZ = playerY < groupBottomY ? playerY + 1 : groupBottomY;
 
-            // Only update if z-index changed
             if (previousZStates.get(group) !== newZ) {
                 group.z = newZ;
                 for (const child of group.children) {
@@ -41,7 +39,10 @@ export function TownScene(k: kctx, map: GameObj<PosComp>, entities: {
         }
 
         rotateGunOnMouseMove(k, entities.guns[0])
-        fireBulletOnMousePress(k, entities.guns[0])
         focusOnEntity(k, entities.player, 2)
+    })
+
+    k.onClick(() => {
+        fireBulletOnMousePress(k, entities.guns[0])
     })
 }
