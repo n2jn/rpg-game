@@ -5,15 +5,13 @@ import type { GunGameObj } from "./gun";
 import { playAnimIfNotPlaying } from "@/utils/animation";
 
 export const attachGunToEntity = (gun: GunGameObj, entity: PlayerGameObj) => {
-    // entity can't equip weapons
     if (!entity.weapons) return;
     gun.attachedTo = entity
     entity.weapons.push("gun")
-    entity.onUpdate(() => {
-        if (!gun.attachedTo) return;
+    const follow = entity.onUpdate(() => {
         gun.moveTo(entity.worldPos);
     })
-   
+    entity.onDestroy(() => follow.cancel())
 }
 
 export const rotateGunOnMouseMove = (k: kctx, gun: GunGameObj) => {

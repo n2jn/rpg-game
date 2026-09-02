@@ -1,19 +1,25 @@
 import type { kctx } from "@/kaplay.ctx";
 import type { GunGameObj } from "./gun";
-import { attachGunToEntity } from "./gun.controls";
+import { attachGunToEntity, fireBulletOnMousePress, rotateGunOnMouseMove } from "./gun.controls";
 
 export const setGunState = (k: kctx, gun: GunGameObj) => {
-    const attach = gun.onCollide('*', (entity) => {
+    const attach = gun.onCollide('player', (entity) => {
+        if (gun.attachedTo) return;
         attachGunToEntity(gun, entity as any)
+        attach.cancel();
     })
-    
-    // const rotation = rotateGunOnMouseMove(k, gun)
 
-    // const shoot = fireBulletOnMousePress(k, gun)
+    const rotate = k.onUpdate(() => {
+        rotateGunOnMouseMove(k, gun)
+    })
+
+    const shoot = k.onMousePress("left", () => {
+        fireBulletOnMousePress(k, gun)
+    })
 
     k.onSceneLeave(() => {
         attach.cancel();
-        // rotation.cancel()
-        // shoot.cancel()
+        rotate.cancel();
+        shoot.cancel();
     });
 }
