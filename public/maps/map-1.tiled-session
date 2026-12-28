@@ -3,12 +3,202 @@
         "height": 4300,
         "width": 2
     },
-    "activeFile": "map-small.tmx",
+    "activeFile": "",
     "expandedProjectPaths": [
-        ".",
         "Tileset"
     ],
+    "file.lastUsedOpenFilter": "All Files (*)",
     "fileStates": {
+        "/Users/n2jn/Documents/projects/the-ai-office/assets/free-office-pixel-art/julia.tsj": {
+            "scaleInDock": 1
+        },
+        "/Users/n2jn/Documents/projects/the-ai-office/assets/free-office-pixel-art/julia_drinking_coffee.tsj": {
+            "scaleInDock": 1
+        },
+        "/Users/n2jn/Documents/projects/the-ai-office/assets/free-office-pixel-art/julia_idle.tsj": {
+            "scaleInDock": 1
+        },
+        "/Users/n2jn/Documents/projects/the-ai-office/assets/free-office-pixel-art/julia_pc.tsj": {
+            "scaleInDock": 1
+        },
+        "/Users/n2jn/Documents/projects/the-ai-office/assets/free-office-pixel-art/julia_walk_forward.tsj": {
+            "scaleInDock": 1
+        },
+        "/Users/n2jn/Documents/projects/the-ai-office/assets/free-office-pixel-art/julia_walk_left.tsj": {
+            "scaleInDock": 1
+        },
+        "/Users/n2jn/Documents/projects/the-ai-office/assets/free-office-pixel-art/julia_walk_right.tsj": {
+            "scaleInDock": 1
+        },
+        "/Users/n2jn/Documents/projects/the-ai-office/assets/free-office-pixel-art/julia_walk_up.tsj": {
+            "dynamicWrapping": false,
+            "scaleInDock": 1
+        },
+        "/Users/n2jn/Documents/projects/the-ai-office/assets/free-office-pixel-art/office.tmx": {
+            "scale": 3.2453,
+            "selectedLayer": 0,
+            "viewCenter": {
+                "x": 92.59544572150496,
+                "y": 86.12454934828828
+            }
+        },
+        "/Users/n2jn/Documents/projects/the-ai-office/assets/free-office-pixel-art/office_objects.tsj": {
+            "dynamicWrapping": true,
+            "scaleInDock": 1
+        },
+        "/Users/n2jn/Documents/projects/the-ai-office/assets/office/office.tmx": {
+            "scale": 1.1319,
+            "selectedLayer": 0,
+            "viewCenter": {
+                "x": 321.58317872603595,
+                "y": 161.67505963424333
+            }
+        },
+        "/Users/n2jn/Documents/projects/the-ai-office/assets/office/office_1.tsj": {
+            "scaleInDock": 1
+        },
+        "/Users/n2jn/Documents/projects/the-ai-office/assets/office/office_2.tsj": {
+            "scaleInDock": 0.5205
+        },
+        "/Users/n2jn/Documents/projects/the-ai-office/assets/office/office_3.tsj": {
+            "scaleInDock": 1
+        },
+        "/Users/n2jn/Documents/projects/the-ai-office/assets/office/office_4.tsj": {
+            "scaleInDock": 1
+        },
+        "/Users/n2jn/Documents/projects/the-ai-office/assets/office/office_example.tmx": {
+            "scale": 0.6289,
+            "selectedLayer": 1,
+            "viewCenter": {
+                "x": 459.5325170933375,
+                "y": 546.9868023533154
+            }
+        },
+        "/Users/n2jn/Documents/projects/the-ai-office/assets/office/wall_tops.tsj": {
+            "scaleInDock": 1
+        },
+        "/Users/n2jn/Documents/projects/the-ai-office/assets/office/walls_2.tsj": {
+            "scaleInDock": 1
+        },
+        "/Users/n2jn/Documents/projects/the-ai-office/assets/office/walls_3.tsj": {
+            "scaleInDock": 1
+        },
+        "/Users/n2jn/Documents/projects/the-ai-office/assets/office_tileset_ai_v1.0/example_office.tmx": {
+            "scale": 3.42296875,
+            "selectedLayer": 2,
+            "viewCenter": {
+                "x": 159.94887478888026,
+                "y": 119.92513808371756
+            }
+        },
+        "/Users/n2jn/Documents/projects/the-ai-office/assets/office_tileset_ai_v1.0/office.tmx": {
+            "scale": 0.1741,
+            "selectedLayer": 0,
+            "viewCenter": {
+                "x": 3282.5962090752437,
+                "y": 3081.5623205054562
+            }
+        },
+        "/Users/n2jn/Documents/projects/the-ai-office/assets/office_tileset_ai_v1.0/office_a.tsj": {
+            "scaleInDock": 1
+        },
+        "/Users/n2jn/Documents/projects/the-ai-office/assets/office_tileset_ai_v1.0/office_b.tsj": {
+            "scaleInDock": 1
+        },
+        "/Users/n2jn/Documents/projects/the-ai-office/assets/office_tileset_ai_v1.0/office_c.tsj": {
+            "scaleInDock": 1
+        },
+        "/Users/n2jn/Documents/projects/the-ai-office/assets/office_tileset_ai_v1.0/office_preview.tsj": {
+            "scaleInDock": 1
+        },
+        "/Users/n2jn/Documents/projects/the-ai-office/assets/office_tileset_ai_v1.0/tiled/floors.tsx": {
+            "scaleInDock": 1
+        },
+        "/Users/n2jn/Documents/projects/the-ai-office/assets/office_tileset_ai_v1.0/tiled/objects.tsx": {
+            "scaleInDock": 1
+        },
+        "/Users/n2jn/Documents/projects/the-ai-office/assets/office_tileset_ai_v1.0/tiled/office.tmx": {
+            "scale": 1.972734375,
+            "selectedLayer": 0,
+            "viewCenter": {
+                "x": -181.9809116470635,
+                "y": 11.405488891529046
+            }
+        },
+        "/Users/n2jn/Downloads/31 STRANDED - Town Builder Tileset/Tiled Files/Tileset Sheet - Testing.tsx": {
+            "scaleInDock": 1,
+            "scaleInEditor": 1
+        },
+        "/Users/n2jn/Downloads/31 STRANDED - Town Builder Tileset/Tiled Files/Town Tileset.tmx": {
+            "scale": 3.57,
+            "selectedLayer": 5,
+            "viewCenter": {
+                "x": 277.5910364145658,
+                "y": 147.1988795518207
+            }
+        },
+        "/Users/n2jn/orca/workspaces/ai-office-sandbox/8-room-map/maps/office-1.tsx": {
+            "scaleInDock": 1
+        },
+        "/Users/n2jn/orca/workspaces/ai-office-sandbox/8-room-map/maps/office-3.tsx": {
+            "scaleInDock": 1
+        },
+        "/Users/n2jn/orca/workspaces/ai-office-sandbox/8-room-map/maps/office-4.tsx": {
+            "scaleInDock": 1
+        },
+        "/Users/n2jn/orca/workspaces/ai-office-sandbox/8-room-map/maps/room.tmx": {
+            "scale": 0.4931423611111111,
+            "selectedLayer": 0,
+            "viewCenter": {
+                "x": 2500.2922020770993,
+                "y": 990.5861644076748
+            }
+        },
+        "/Users/n2jn/orca/workspaces/ai-office-sandbox/epic-2-buildings-first/maps/ground.tsx": {
+            "scaleInDock": 1
+        },
+        "/Users/n2jn/orca/workspaces/ai-office-sandbox/epic-2-buildings-first/maps/office-1.tsx": {
+            "scaleInDock": 1
+        },
+        "/Users/n2jn/orca/workspaces/ai-office-sandbox/epic-2-buildings-first/maps/office-3.tsx": {
+            "scaleInDock": 1
+        },
+        "/Users/n2jn/orca/workspaces/ai-office-sandbox/epic-2-buildings-first/maps/office-4.tsx": {
+            "scaleInDock": 1
+        },
+        "/Users/n2jn/orca/workspaces/ai-office-sandbox/epic-2-buildings-first/maps/room.tmx": {
+            "scale": 0.59375,
+            "selectedLayer": 0,
+            "viewCenter": {
+                "x": 299.7894736842105,
+                "y": 239.15789473684208
+            }
+        },
+        "/Users/n2jn/orca/workspaces/ai-office-sandbox/epic-2-buildings-first/maps/tile-B-05.tsx": {
+            "scaleInDock": 1
+        },
+        "/Users/n2jn/orca/workspaces/ai-office-sandbox/epic-2-buildings-first/maps/tile-B-06.tsx": {
+            "scaleInDock": 1
+        },
+        "/Users/n2jn/orca/workspaces/ai-office-sandbox/epic-2-buildings-first/maps/village.tmx": {
+            "scale": 0.38153935185185184,
+            "selectedLayer": 0,
+            "viewCenter": {
+                "x": 268.6485666616108,
+                "y": 311.89443349006524
+            }
+        },
+        "/Users/n2jn/orca/workspaces/scn-bevy-tiled/2-village-square/maps/tilesets/tiny-town.tsx": {
+            "scaleInDock": 1
+        },
+        "/Users/n2jn/orca/workspaces/scn-bevy-tiled/2-village-square/maps/village.tmx": {
+            "scale": 1,
+            "selectedLayer": 0,
+            "viewCenter": {
+                "x": 240,
+                "y": 159.5
+            }
+        },
         "Tileset Sheet - Testing.tsx": {
             "dynamicWrapping": true,
             "scaleInDock": 1,
@@ -60,25 +250,25 @@
         },
         "map-encounter.json": {
             "expandedGroupLayers": [
+                50,
                 56,
                 5,
-                61,
-                50
+                61
             ],
             "expandedObjectLayers": [
-                56,
-                62,
-                64,
                 66,
                 65,
+                53,
                 50,
-                53
+                62,
+                56,
+                64
             ],
-            "scale": 2.13,
+            "scale": 2.982,
             "selectedLayer": 41,
             "viewCenter": {
-                "x": 153.05164319248826,
-                "y": 204.46009389671366
+                "x": 290.74446680080484,
+                "y": 198.3568075117371
             }
         },
         "map-encounter.tmx": {
@@ -100,28 +290,27 @@
         "map-small.tmx": {
             "expandedGroupLayers": [
                 22,
-                2,
-                63
+                2
             ],
             "expandedObjectLayers": [
-                17,
-                76,
-                33,
-                22,
-                23,
                 75,
+                33,
                 43,
                 77,
-                74,
-                63,
                 53,
-                73
+                23,
+                22,
+                17,
+                74,
+                73,
+                63,
+                76
             ],
-            "scale": 3.02,
+            "scale": 2.0322,
             "selectedLayer": 59,
             "viewCenter": {
-                "x": 35.76158940397351,
-                "y": 193.37748344370863
+                "x": 436.47278811140643,
+                "y": 182.3147328018896
             }
         },
         "map_spritesheet.tsx": {
@@ -143,24 +332,21 @@
     "map.tileHeight": 16,
     "map.tileWidth": 16,
     "openFiles": [
-        "town-spritesheet.tsx",
-        "map-small.tmx",
-        "map-encounter.json"
     ],
     "project": "map-1.tiled-project",
     "recentFiles": [
-        "town-spritesheet.tsx",
-        "map-encounter.json",
-        "map-small.tmx",
-        "map-small.json",
-        "map-encounter.tmx",
-        "desert-tileset.tsx",
-        "camp-tileset.tsx",
-        "Tileset Sheet - Testing.tsx",
-        "map_spritesheet.tsx",
-        "Tileset-Perfect-isometric.tsx",
-        "blood-desert-tileset.tsx",
-        "blood-desert-tilesheet.tsx"
+        "/Users/n2jn/orca/workspaces/scn-bevy-tiled/2-village-square/maps/village.tmx",
+        "/Users/n2jn/orca/workspaces/ai-office-sandbox/epic-2-buildings-first/maps/room.tmx",
+        "/Users/n2jn/orca/workspaces/ai-office-sandbox/8-room-map/maps/room.tmx",
+        "/Users/n2jn/orca/workspaces/ai-office-sandbox/epic-2-buildings-first/maps/village.tmx",
+        "/Users/n2jn/Documents/projects/the-ai-office/assets/office/office.tmx",
+        "/Users/n2jn/Documents/projects/the-ai-office/assets/office/office_example.tmx",
+        "/Users/n2jn/Documents/projects/the-ai-office/assets/free-office-pixel-art/office.tmx",
+        "/Users/n2jn/Documents/projects/the-ai-office/assets/office_tileset_ai_v1.0/example_office.tmx",
+        "/Users/n2jn/Documents/projects/the-ai-office/assets/office_tileset_ai_v1.0/office.tmx",
+        "/Users/n2jn/Documents/projects/the-ai-office/assets/office_tileset_ai_v1.0/tiled/office.tmx",
+        "/Users/n2jn/Downloads/31 STRANDED - Town Builder Tileset/Tiled Files/Tileset Sheet - Testing.tsx",
+        "/Users/n2jn/Downloads/31 STRANDED - Town Builder Tileset/Tiled Files/Town Tileset.tmx"
     ],
     "tileset.lastUsedFormat": "tsx",
     "tileset.tileSize": {
